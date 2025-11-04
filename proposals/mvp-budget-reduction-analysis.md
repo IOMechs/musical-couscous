@@ -3,8 +3,10 @@
 ## Executive Summary
 
 **Current MVP Budget**: $77,991
-**Recommended Reduced Budget**: $66,640
-**Total Savings**: $11,351 (14.6% reduction)
+**Recommended Reduced Budget**: $68,811
+**Total Savings**: $9,180 (11.8% reduction)
+
+**IMPORTANT UPDATE**: Location-based check-in is PRIMARY feature (not QR codes)
 
 This analysis identifies non-critical features and optimizations that can reduce the MVP budget by ~$11,350 while maintaining:
 - ✅ All core functionality
@@ -70,26 +72,33 @@ This analysis identifies non-critical features and optimizations that can reduce
 
 ---
 
-#### 3. Location Verification in Check-In
-**Current Cost**: 25 hours / $750
-**Recommended**: Remove geofencing, use trust-based system
-**Risk Level**: 🟡 MEDIUM-LOW
+#### 3. Check-In System: Location-Based is PRIMARY ✅
+**REVISED**: Location-based check-in is KEPT as PRIMARY feature
+**QR Code System**: REMOVED (not required)
 
-**Rationale**:
-- GPS-based verification has accuracy issues indoors
-- Adds complexity to check-in flow
-- MVP can use QR code only (organizer scans attendee)
-- Real risk of false positives/negatives in geofencing
+**Current Approach**:
+- Location-based check-in with geofencing: 140 hours / $4,200
+- QR code check-in: REMOVED
 
-**Keep**: QR code check-in (108 hours)
-**Remove**: Location verification (25 hours)
+**Rationale for Location-Based**:
+- Aligns with product vision (location-aware features)
+- Provides seamless user experience
+- Automatic detection when at venue
+- Better data for venue insights
+- Push notifications when entering event geofence
 
-**Trade-off**: Some attendees might check in remotely, but:
-- Organizers control QR codes
-- Timeline posts still have location tags
-- Can add in post-MVP if needed
+**Technical Implementation**:
+- Geofencing (iOS Core Location / Android Geofence)
+- Background location tracking (with permissions)
+- Grace distance for GPS accuracy (100-200m radius)
+- Push notifications on geofence entry
+- Real-time check-in updates
 
-**Savings**: $750
+**Trade-off**:
+- Slightly higher initial cost (+$210 vs QR-only)
+- But better user experience and product differentiation
+
+**Net Change**: +$210 from reduced baseline (kept location, removed QR)
 
 ---
 
@@ -314,7 +323,7 @@ This analysis identifies non-critical features and optimizations that can reduce
 | Authentication & User Management | 110 | -20 | 90 | $2,700 |
 | Event Management System | 270 | -60 | 210 | $6,300 |
 | Event Discovery & Map View | 160 | -15 | 145 | $4,350 |
-| Check-In System | 133 | -25 | 108 | $3,240 |
+| **Check-In System (Location-Based)** | **133** | **+7** | **140** | **$4,200** |
 | Real-Time Insights & Timeline | 270 | 0 | 270 | $8,100 |
 | Event Registration | 137 | -10 | 127 | $3,810 |
 | Admin Dashboard (Web) | 195 | -30 | 165 | $4,950 |
@@ -322,21 +331,21 @@ This analysis identifies non-critical features and optimizations that can reduce
 | Backend Infrastructure | 210 | 0 | 210 | $6,300 |
 | Quality Assurance & Testing | 270 | -15 | 255 | $7,650 |
 | DevOps & Deployment | 85 | 0 | 85 | $2,550 |
-| **TOTAL DEVELOPMENT** | **2,060** | **-205** | **1,855** | **$55,650** |
+| **TOTAL DEVELOPMENT** | **2,060** | **-173** | **1,887** | **$56,610** |
 
 ### Total Investment Summary
 
 | Item | Original | Revised | Savings |
 |------|----------|---------|---------|
-| Development Labor | $61,800 | $55,650 | $6,150 |
-| Contingency Buffer | $9,270 (15%) | $6,678 (12%) | $2,592 |
+| Development Labor | $61,800 | $56,610 | $5,190 |
+| Contingency Buffer | $9,270 (15%) | $6,780 (12%) | $2,490 |
 | Infrastructure (6 months) | $3,822 | $3,822 | $0 |
 | App Store Account | $99 | $99 | $0 |
 | Legal | $1,000 | $1,000 | $0 |
 | Design Assets | $2,000 | $500 | $1,500 |
-| **TOTAL** | **$77,991** | **$67,749** | **$10,242** |
+| **TOTAL** | **$77,991** | **$68,811** | **$9,180** |
 
-**Final Recommended Budget**: **~$67,750**
+**Final Recommended Budget**: **~$68,811**
 
 ---
 
@@ -364,11 +373,13 @@ This analysis identifies non-critical features and optimizations that can reduce
    - Event detail pages
    - Simple markers (no clustering)
 
-4. **Check-In System**
-   - QR code-based check-in
-   - Manual check-in by organizers
+4. **Check-In System (Location-Based PRIMARY)**
+   - Location-based check-in with geofencing
+   - Automatic detection when at venue
+   - Push notifications on geofence entry
    - Attendee list
-   - Check-in verification (no geofencing)
+   - Real-time check-in updates
+   - Manual check-in by organizers (fallback)
 
 5. **Real-Time Insights** (No reductions - this is the key differentiator!)
    - Post creation (text, photos, ratings)
@@ -429,7 +440,7 @@ This analysis identifies non-critical features and optimizations that can reduce
 
 1. Event import from URLs (Facebook, Meetup)
 2. Social login (Apple Sign In, Google)
-3. Location verification in check-in (geofencing)
+3. QR code check-in (location-based is primary instead)
 4. Offline mode and caching
 5. Map marker clustering
 6. Waitlist support
@@ -579,11 +590,12 @@ This analysis identifies non-critical features and optimizations that can reduce
 
 | Metric | Original | Revised | Change |
 |--------|----------|---------|--------|
-| **Total Cost** | $77,991 | $67,749 | -$10,242 (-13%) |
-| **Development Hours** | 2,060 | 1,855 | -205 hours |
-| **Timeline** | 20 weeks | ~18 weeks | -2 weeks |
-| **Contingency** | 15% ($9,270) | 12% ($6,678) | -3% |
+| **Total Cost** | $77,991 | $68,811 | -$9,180 (-11.8%) |
+| **Development Hours** | 2,060 | 1,887 | -173 hours |
+| **Timeline** | 20 weeks | 16-18 weeks | -2 to -4 weeks |
+| **Contingency** | 15% ($9,270) | 12% ($6,780) | -3% |
 | **Core Features** | All | All | No change ✅ |
+| **Check-In Method** | QR code | Location-based ✅ | Better UX |
 | **Infrastructure** | $637/mo | $637/mo | No change |
 
 ---
@@ -592,17 +604,17 @@ This analysis identifies non-critical features and optimizations that can reduce
 
 ### ✅ Recommended Approach
 
-**Adopt the reduced budget of $67,749** because:
+**Adopt the reduced budget of $68,811** because:
 
-1. **13% cost savings** without sacrificing core functionality
+1. **11.8% cost savings** (~$9,200) without sacrificing core functionality
 2. **All key differentiators remain intact**:
    - Real-time attendee insights (FULL FEATURE - no cuts)
    - Timeline with category filters (FULL FEATURE)
    - Location-aware posting (FULL FEATURE)
    - Map-based discovery (simplified but functional)
-   - QR check-in (fully functional)
+   - **Location-based check-in (PRIMARY feature - fully functional)**
 
-3. **Maintains 12% contingency buffer** (~265 hours)
+3. **Maintains 12% contingency buffer** (226 hours / $6,780)
    - Sufficient for unexpected issues
    - Industry-standard protection
    - Low risk for consultancy
@@ -613,9 +625,11 @@ This analysis identifies non-critical features and optimizations that can reduce
    - Features that require ongoing maintenance (event import)
 
 5. **Faster time to market**:
-   - 18 weeks vs 20 weeks
+   - 16-18 weeks vs 20 weeks
    - Earlier user feedback
    - Quicker validation of core concept
+
+**See detailed resource allocation**: `resource-allocation-timeline.md`
 
 ### ⚠️ What NOT to Cut Further
 
@@ -700,4 +714,10 @@ If the client wants to add back removed features after MVP launch:
 **Version**: 1.0
 **Status**: Ready for Review
 
-**Recommended Decision**: ✅ Approve reduced budget of $67,749
+**Recommended Decision**: ✅ Approve reduced budget of $68,811
+
+**Resource Allocation**: See `resource-allocation-timeline.md` for:
+- Detailed team composition (recommend 4 devs + QA)
+- Month-by-month timeline
+- Hours per developer per month
+- Complete 20-month roadmap (MVP + Post-MVP)
