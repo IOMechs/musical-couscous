@@ -30,7 +30,7 @@ This document outlines the technical architecture, technology stack, and impleme
 │                        Clients Layer                         │
 ├──────────────────┬──────────────────┬──────────────────────┤
 │   iOS App        │   Web Admin      │   Android App        │
-│   (Swift/SwiftUI)│   (React.js)     │   (Kotlin) - Phase 2 │
+│   (React Native) │   (React.js)     │ (React Native) - P2  │
 └────────┬─────────┴────────┬─────────┴──────────┬───────────┘
          │                  │                     │
          └──────────────────┼─────────────────────┘
@@ -71,33 +71,55 @@ This document outlines the technical architecture, technology stack, and impleme
 
 ## Technology Stack
 
-### Frontend - iOS Application
+### Frontend - Mobile Application (React Native)
 
 #### Framework & Language
-- **Language**: Swift 5.9+
-- **UI Framework**: SwiftUI (iOS 15+ support)
+- **Framework**: React Native 0.74+
+- **Language**: TypeScript
 - **Minimum iOS Version**: iOS 15.0
+- **Minimum Android Version**: Android 8.0 (API 26) - Phase 2
 
 #### Key Libraries
-- **Networking**: URLSession with Combine framework
-- **Image Loading**: Kingfisher or SDWebImageSwiftUI
-- **Maps**: Google Maps SDK for iOS
-- **Authentication**: Firebase Auth or custom JWT
-- **Local Storage**: CoreData + UserDefaults
-- **Push Notifications**: Apple Push Notification Service (APNS)
-- **Camera/Photos**: UIImagePickerController, AVFoundation
-- **QR Code**: AVFoundation (native)
-- **Analytics**: Firebase Analytics or Mixpanel
+- **Navigation**: React Navigation 6.x
+- **State Management**:
+  - Redux Toolkit or Zustand
+  - React Query for server state
+- **Networking**: Axios + React Query
+- **Image Loading**: React Native Fast Image
+- **Maps**: react-native-maps (Google Maps for iOS, MapView for Android)
+- **Authentication**: @react-native-async-storage + JWT
+- **Local Storage**:
+  - React Native Async Storage (key-value)
+  - WatermelonDB or Realm (if complex offline data needed)
+- **Push Notifications**:
+  - @react-native-firebase/messaging or
+  - react-native-push-notification
+- **Camera/Photos**:
+  - react-native-image-picker
+  - react-native-vision-camera (advanced)
+- **QR Code**:
+  - react-native-qrcode-scanner
+  - react-native-camera
+- **Analytics**:
+  - @react-native-firebase/analytics or
+  - @segment/analytics-react-native
+
+#### UI Components
+- **Component Library**:
+  - React Native Paper (Material Design)
+  - React Native Elements
+  - Custom components with styled-components or Tailwind (NativeWind)
 
 #### Architecture Pattern
-- **MVVM** (Model-View-ViewModel)
-- **Combine** for reactive programming
-- **Swift Concurrency** (async/await) for asynchronous operations
+- **Component-Based Architecture**
+- **Feature-Sliced Design** or folder-by-feature structure
+- **Custom Hooks** for business logic reuse
+- **Context API** + **useReducer** or Redux Toolkit for complex state
 
-#### State Management
-- **ObservableObject** and **@Published** properties
-- **Environment Objects** for app-wide state
-- Consider **TCA** (The Composable Architecture) for complex state
+#### Code Sharing
+- **Shared Components**: 95%+ code reuse between iOS and Android
+- **Platform-Specific Code**: Use `.ios.tsx` and `.android.tsx` suffixes when needed
+- **Shared Business Logic**: 100% shared across platforms
 
 ---
 
@@ -142,35 +164,21 @@ This document outlines the technical architecture, technology stack, and impleme
 
 ### Backend - API Server
 
-#### Framework & Language Options
+#### Framework & Language (SELECTED)
 
-**Option 1: Node.js (Recommended for MVP)**
+**Technology Stack**: Node.js + TypeScript + Express.js
+
 - **Runtime**: Node.js 20 LTS
 - **Framework**: Express.js 4.x
 - **Language**: TypeScript
-- **Why**:
-  - Fast development
-  - Large ecosystem
-  - Good for real-time (Socket.io)
-  - JavaScript developers can work across stack
-
-**Option 2: Python (Alternative)**
-- **Framework**: FastAPI or Django REST Framework
-- **Language**: Python 3.11+
-- **Why**:
-  - Excellent for ML/analytics (future)
-  - Great ORM (Django) or async support (FastAPI)
-  - Rich data processing libraries
-
-**Option 3: Ruby (Alternative)**
-- **Framework**: Ruby on Rails 7.x
-- **Language**: Ruby 3.2+
-- **Why**:
-  - Rapid development
-  - Convention over configuration
-  - Mature ecosystem
-
-**Recommended**: Node.js + TypeScript + Express.js
+- **Why This Choice**:
+  - Fast development and rapid prototyping
+  - Large ecosystem with extensive npm packages
+  - Excellent for real-time features (Socket.io)
+  - JavaScript/TypeScript developers can work across full stack (React Native + React + Node.js)
+  - Strong async/await support for I/O operations
+  - Active community and abundant resources
+  - Cost-effective hosting options
 
 ---
 
@@ -211,19 +219,22 @@ This document outlines the technical architecture, technology stack, and impleme
 
 ---
 
-### Database
+### Database (SELECTED)
 
 #### Primary Database: PostgreSQL
 
-**Version**: PostgreSQL 15+
+**Version**: PostgreSQL 15+ (or 16+ recommended)
 
 **Why PostgreSQL**:
-- ACID compliance
-- Excellent geospatial support (PostGIS)
-- JSON support for flexible schemas
-- Mature, battle-tested
-- Great performance for read-heavy workloads
-- Strong community
+- ACID compliance for data integrity
+- Excellent geospatial support via PostGIS extension (crucial for location-based features)
+- Native JSONB support for flexible schemas
+- Mature, battle-tested, and production-proven
+- Great performance for both read and write-heavy workloads
+- Superior scalability with replication and partitioning
+- Strong community and extensive documentation
+- Cost-effective with managed services (AWS RDS, Google Cloud SQL)
+- Best-in-class performance for our use case
 
 #### Extensions
 - **PostGIS**: Geospatial queries (events near location)
@@ -349,15 +360,16 @@ socket.on('user_checked_in', (user) => { /* Update count */ })
 
 #### 1. Google Maps Platform
 **APIs Used**:
-- **Maps SDK for iOS**: Display maps in iOS app
+- **Maps JavaScript API / SDK**: Display maps in mobile app (via react-native-maps)
 - **Geocoding API**: Convert addresses to coordinates
 - **Places API**: Autocomplete for venue search
 - **Distance Matrix API**: Calculate distances
 
 **Cost Optimization**:
-- Cache geocoding results
+- Cache geocoding results in database
 - Use static maps where possible
-- Implement client-side caching
+- Implement client-side caching with AsyncStorage
+- Limit API calls with debouncing on search
 
 ---
 
@@ -680,8 +692,10 @@ DELETE /admin/posts/:id        - Delete inappropriate post
 ```
 
 #### Token Storage
-- **iOS**: Keychain (secure storage)
-- **Web**: HTTP-only cookies (XSS protection)
+- **Mobile (React Native)**:
+  - Secure storage using react-native-keychain or @react-native-async-storage/async-storage with encryption
+  - Expo SecureStore (if using Expo)
+- **Web Admin**: HTTP-only cookies (XSS protection)
 
 #### Refresh Token Flow
 1. Access token expires after 15 minutes
@@ -848,7 +862,21 @@ Content-Security-Policy: default-src 'self'
 
 **1. Code Push**
 ```yaml
-- Lint (ESLint, SwiftLint)
+# Backend
+- Lint (ESLint)
+- Type check (TypeScript)
+- Unit tests
+- Build
+
+# Mobile (React Native)
+- Lint (ESLint)
+- Type check (TypeScript)
+- Unit tests (Jest)
+- Build iOS (via Xcode Cloud or Fastlane)
+- Build Android (via Gradle) - Phase 2
+
+# Web Admin
+- Lint (ESLint)
 - Type check (TypeScript)
 - Unit tests
 - Build
@@ -858,16 +886,22 @@ Content-Security-Policy: default-src 'self'
 ```yaml
 - All above checks
 - Integration tests
-- Code coverage report
+- Component tests
+- Code coverage report (80%+ target)
 - Security scan (Snyk, SonarQube)
+- Bundle size check
 ```
 
 **3. Merge to Main**
 ```yaml
-- Deploy to staging
-- Run E2E tests
+- Deploy backend to staging
+- Deploy web admin to staging
+- Build and distribute mobile app to TestFlight/App Center
+- Run E2E tests (Detox/Maestro)
 - Manual approval
-- Deploy to production
+- Deploy backend to production
+- Deploy web admin to production
+- Submit mobile builds to App Store (iOS) / Play Store (Android)
 - Smoke tests
 ```
 
@@ -1043,22 +1077,35 @@ const canCheckIn = distance <= 100
 
 ---
 
-### iOS App Performance
+### Mobile App Performance (React Native)
 
 #### Image Loading
-- Lazy loading with placeholder
-- Cache images locally
-- Use appropriate sizes (don't load 2MB image for thumbnail)
+- Use react-native-fast-image for optimized caching
+- Lazy loading with placeholder components
+- Cache images locally with disk persistence
+- Load appropriate image sizes (thumbnails vs. full resolution)
+- Progressive image loading
 
 #### Network Requests
+- Implement React Query for intelligent caching and background refetching
 - Batch requests where possible
-- Implement request cancellation
-- Use background fetch for data updates
+- Cancel requests when component unmounts
+- Use background fetch for data updates (iOS/Android)
+- Offline-first architecture with local cache
+
+#### Performance Optimization
+- Use React.memo and useMemo for expensive computations
+- Implement FlatList with proper optimization (getItemLayout, keyExtractor)
+- Avoid unnecessary re-renders with useCallback
+- Use Hermes JavaScript engine (enabled by default in RN 0.70+)
+- Enable RAM bundles for faster startup
+- Profile with React DevTools and Flipper
 
 #### Memory Management
-- Dispose of large objects when not needed
-- Use weak references for delegates
-- Monitor memory warnings
+- Dispose of event listeners and subscriptions in cleanup
+- Monitor memory usage with Flipper
+- Use PureComponent or React.memo for list items
+- Implement proper cleanup in useEffect hooks
 
 ---
 
@@ -1083,22 +1130,40 @@ const canCheckIn = distance <= 100
 
 ---
 
-### iOS Testing
+### Mobile App Testing (React Native)
 
 #### Unit Tests
-- Test ViewModels and business logic
-- Mock API responses
-- Use XCTest framework
+- **Framework**: Jest (built-in with React Native)
+- Test components, hooks, and business logic
+- Mock API responses with MSW (Mock Service Worker)
+- Test utilities with @testing-library/react-native
+- Target: 80%+ code coverage
 
-#### UI Tests
+#### Integration Tests
+- Test API integration with real endpoints (staging)
+- Test navigation flows
+- Test state management (Redux/Zustand)
+
+#### Component Tests
+- **Framework**: React Native Testing Library
+- Test user interactions
+- Test component rendering
+- Mock native modules where needed
+
+#### E2E Tests
+- **Framework**: Detox or Maestro
 - Test critical user flows:
   - Registration → Login → Event discovery → Check-in
-- Use XCUITest
+  - Post creation with photos
+  - QR code scanning
+- Run on simulators and real devices
 
 #### Manual Testing
-- Test on multiple devices (iPhone 13, 14, 15)
-- Test on different iOS versions (15, 16, 17)
-- Test different screen sizes
+- **iOS**: Test on iPhone 13, 14, 15 (different screen sizes)
+- **iOS Versions**: 15, 16, 17
+- **Android** (Phase 2): Multiple devices and Android versions
+- Test performance on lower-end devices
+- Test on different network conditions (slow 3G, offline)
 
 ---
 
@@ -1183,7 +1248,12 @@ const canCheckIn = distance <= 100
 - Node.js 20+
 - PostgreSQL 15+
 - Redis 7+
-- Xcode 15+ (for iOS)
+- **For Mobile Development**:
+  - Xcode 15+ (for iOS builds on macOS)
+  - Android Studio (for Android builds - Phase 2)
+  - React Native CLI tools
+  - Watchman (recommended for macOS)
+  - CocoaPods (for iOS dependencies)
 
 #### Backend Setup
 ```bash
@@ -1207,17 +1277,28 @@ npm run seed
 npm run dev
 ```
 
-#### iOS Setup
+#### Mobile App Setup (React Native)
 ```bash
 # Clone repo
-git clone https://github.com/yourorg/eventinsight-ios.git
-cd eventinsight-ios
+git clone https://github.com/yourorg/eventinsight-mobile.git
+cd eventinsight-mobile
 
-# Install dependencies (if using CocoaPods)
-pod install
+# Install dependencies
+npm install
+# or
+yarn install
 
-# Open Xcode
-open EventInsight.xcworkspace
+# Install iOS pods (for iOS native modules)
+cd ios && pod install && cd ..
+
+# Start Metro bundler
+npm start
+
+# Run on iOS simulator (requires Xcode)
+npm run ios
+
+# Run on Android emulator (requires Android Studio)
+npm run android
 ```
 
 ---
@@ -1226,17 +1307,17 @@ open EventInsight.xcworkspace
 
 | Component | Technology | Rationale |
 |-----------|-----------|-----------|
-| **iOS App** | Swift + SwiftUI | Modern, performant, native iOS |
-| **Web Admin** | React + TypeScript | Popular, large ecosystem, type-safe |
-| **Backend** | Node.js + Express | Fast development, good for real-time |
-| **Database** | PostgreSQL + PostGIS | Reliable, geospatial support |
-| **Cache** | Redis | Fast, versatile, pub/sub support |
-| **Storage** | AWS S3 + CloudFront | Scalable, cost-effective |
-| **Real-Time** | Socket.io | Easy to use, fallback support |
-| **Payments** | Stripe | Best developer experience, feature-rich |
-| **Maps** | Google Maps | Comprehensive, accurate |
-| **Email** | SendGrid | Reliable delivery, templates |
-| **Hosting** | AWS or GCP | Mature, scalable, managed services |
+| **Mobile App (iOS/Android)** | React Native + TypeScript | Cross-platform, 95%+ code reuse, fast development, shared codebase |
+| **Web Admin** | React + TypeScript | Popular, large ecosystem, type-safe, shares components with mobile |
+| **Backend** | Node.js + Express + TypeScript | Fast development, good for real-time, full-stack JavaScript/TypeScript |
+| **Database** | PostgreSQL + PostGIS | Reliable, excellent geospatial support, ACID compliance, performant |
+| **Cache** | Redis | Fast, versatile, pub/sub support for real-time features |
+| **Storage** | AWS S3 + CloudFront | Scalable, cost-effective, global CDN |
+| **Real-Time** | Socket.io | Easy to use, fallback support, works well with Node.js |
+| **Payments** | Stripe | Best developer experience, feature-rich, excellent docs |
+| **Maps** | Google Maps | Comprehensive, accurate, familiar to users |
+| **Email** | SendGrid | Reliable delivery, templates, good API |
+| **Hosting** | AWS or GCP | Mature, scalable, managed services, flexible pricing |
 
 ---
 

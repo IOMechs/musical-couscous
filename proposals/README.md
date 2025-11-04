@@ -105,9 +105,11 @@ EventInsight combines traditional event listing capabilities with real-time, loc
 
 | Phase | Timeline | Development Cost | Infrastructure (6mo) | Total |
 |-------|----------|------------------|---------------------|-------|
-| **MVP** | 20 weeks | $72,105 | $3,822 | **~$79,000** |
-| **Post-MVP** | 12-18 months | $119,040 | $51,000+ | **~$170,000+** |
-| **TOTAL (18 months)** | | | | **~$249,000** |
+| **MVP** | 20 weeks | $71,070 | $3,822 | **~$78,000** |
+| **Post-MVP** | 12-18 months | $104,535 | $51,000+ | **~$156,000+** |
+| **TOTAL (18 months)** | | | | **~$234,000** |
+
+**React Native Advantage**: Saves ~$15,540 in development costs vs native iOS + Android approach, with 95%+ code reuse between platforms.
 
 *Note: Infrastructure costs scale with user growth*
 
@@ -188,8 +190,15 @@ EventInsight combines traditional event listing capabilities with real-time, loc
 ## Technology Stack
 
 ### Mobile
-- **iOS**: Swift 5.9+, SwiftUI, iOS 15+
-- **Android** (Post-MVP): Kotlin, Jetpack Compose
+- **iOS & Android**: React Native 0.74+ with TypeScript
+  - 95%+ code sharing between platforms
+  - Cross-platform development for faster delivery
+- **iOS Support**: iOS 15+
+- **Android Support** (Phase 2): Android 8.0+ (API 26)
+
+### Web Admin
+- **Framework**: React.js 18+ with TypeScript
+- **UI**: Material-UI, Tailwind CSS, or shadcn/ui
 
 ### Backend
 - **Runtime**: Node.js 20 LTS

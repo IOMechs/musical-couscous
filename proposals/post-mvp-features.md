@@ -110,26 +110,29 @@ This document outlines Post-MVP features, enhancements, and detailed infrastruct
 
 ## Phase 2: Platform Expansion (Months 11-14)
 
-### 2.1 Android Application
+### 2.1 Android Application (React Native)
 
 #### Features
-- Feature parity with iOS app
-- Material Design implementation
+- Feature parity with iOS app (95%+ code shared)
+- Material Design components where appropriate
 - Android-specific optimizations
-- Google Maps integration
-- Firebase push notifications
+- Google Maps integration (via react-native-maps)
+- Firebase push notifications (FCM)
 - Google Sign-In
 
 #### Development Estimate
-- App architecture and setup: 80 hours
-- UI implementation: 150 hours
-- Maps and location: 60 hours
-- Camera and media: 50 hours
-- Authentication: 40 hours
-- Testing and optimization: 70 hours
-- Play Store submission: 15 hours
-- **Total**: 465 hours
-- **Cost**: $13,950
+**Since we're using React Native, most code is already shared:**
+- Android-specific setup and configuration: 25 hours
+- Platform-specific UI adjustments: 30 hours
+- Android permissions and native modules: 20 hours
+- Google Play Services integration: 15 hours
+- Testing on Android devices: 35 hours
+- Performance optimization: 20 hours
+- Play Store submission: 10 hours
+- **Total**: 155 hours
+- **Cost**: $4,650
+
+**Savings**: ~$9,300 compared to native Android development due to React Native code reuse
 
 #### Additional Costs
 - Google Play Developer Account: $25 (one-time)
@@ -159,11 +162,12 @@ This document outlines Post-MVP features, enhancements, and detailed infrastruct
 - ML model development: 100 hours
 - Recommendation API: 60 hours
 - Social graph implementation: 80 hours
-- iOS UI updates: 50 hours
-- Android UI updates: 50 hours
+- Mobile App UI updates (React Native - both platforms): 60 hours
 - Testing and optimization: 40 hours
-- **Total**: 380 hours
-- **Cost**: $11,400
+- **Total**: 340 hours
+- **Cost**: $10,200
+
+**Note**: React Native allows us to update both iOS and Android simultaneously, saving ~40 hours of duplicate work.
 
 ---
 
@@ -183,12 +187,13 @@ This document outlines Post-MVP features, enhancements, and detailed infrastruct
 #### Development Estimate
 - Backend messaging system: 80 hours
 - Social graph API: 50 hours
-- iOS social features: 90 hours
-- Android social features: 90 hours
+- Mobile App social features (React Native - both platforms): 110 hours
 - Notification system: 45 hours
 - Moderation tools: 35 hours
-- **Total**: 390 hours
-- **Cost**: $11,700
+- **Total**: 320 hours
+- **Cost**: $9,600
+
+**Note**: React Native shared codebase saves ~70 hours compared to separate iOS/Android implementations.
 
 ---
 
@@ -319,7 +324,8 @@ This document outlines Post-MVP features, enhancements, and detailed infrastruct
 - Multi-day/festival mode: 80 hours
 - Schedule management: 60 hours
 - Session features: 50 hours
-- UI updates (all platforms): 80 hours
+- Mobile App UI updates (React Native): 55 hours
+- Web Admin UI updates: 25 hours
 - **Total**: 320 hours
 - **Cost**: $9,600
 
@@ -355,22 +361,24 @@ This document outlines Post-MVP features, enhancements, and detailed infrastruct
 | **Phase 1** | Ticket Sales Integration | 410 | $12,300 |
 | | Advanced Analytics Dashboard | 230 | $6,900 |
 | | Revenue Dashboard | 170 | $5,100 |
-| **Phase 2** | Android Application | 465 | $13,950 |
-| | Enhanced Discovery & Recommendations | 380 | $11,400 |
-| | Advanced Social Features | 390 | $11,700 |
+| **Phase 2** | Android Application (React Native) | 155 | $4,650 |
+| | Enhanced Discovery & Recommendations | 340 | $10,200 |
+| | Advanced Social Features | 320 | $9,600 |
 | | Multi-City Expansion | 175 | $5,250 |
 | **Phase 3** | Sponsor & Vendor Management | 205 | $6,150 |
 | | API Platform & Integrations | 290 | $8,700 |
 | | Advanced Content Moderation | 210 | $6,300 |
 | | Advanced Event Features | 320 | $9,600 |
 | | Enhanced Check-In Tools | 205 | $6,150 |
-| **TOTAL POST-MVP** | **3,450** | **$103,500** |
+| **TOTAL POST-MVP** | **3,030** | **$90,900** |
 
 ### Contingency Buffer (15%)
-- Hours: 518
-- Cost: $15,540
+- Hours: 455
+- Cost: $13,635
 
-### **TOTAL POST-MVP WITH CONTINGENCY**: **$119,040**
+### **TOTAL POST-MVP WITH CONTINGENCY**: **$104,535**
+
+**React Native Savings**: ~$14,505 (compared to native Android + duplicate iOS/Android features)
 
 ---
 
@@ -719,9 +727,11 @@ For cost-conscious scaling, here's an optimized approach:
 ### Development Costs
 | Phase | Cost |
 |-------|------|
-| MVP Development | $72,105 |
-| Post-MVP Development | $119,040 |
-| **Total Development** | **$191,145** |
+| MVP Development (React Native) | $71,070 |
+| Post-MVP Development | $104,535 |
+| **Total Development** | **$175,605** |
+
+**Technology Stack Savings**: ~$15,540 compared to native iOS + separate Android development
 
 ### Infrastructure Costs (18 months)
 | Period | Monthly Cost | Total |
@@ -741,11 +751,13 @@ For cost-conscious scaling, here's an optimized approach:
 
 | Component | Full Team Model | Contract Model |
 |-----------|----------------|----------------|
-| Development | $191,145 | $191,145 |
+| Development (React Native Stack) | $175,605 | $175,605 |
 | Infrastructure | $84,924 | $84,924 |
 | Staffing (Months 7-18) | $374,400 | $240,000 |
 | Misc (legal, design, etc.) | $10,000 | $10,000 |
-| **TOTAL** | **$660,469** | **$526,069** |
+| **TOTAL** | **$644,929** | **$510,529** |
+
+**Savings vs Native Development**: ~$15,540 in development costs alone
 
 ---
 
