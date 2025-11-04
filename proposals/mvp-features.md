@@ -6,7 +6,7 @@ This document outlines the Minimum Viable Product (MVP) features, development ti
 
 **Developer Rate**: $30/hour
 **Target Completion**: 16-20 weeks
-**Platform**: iOS App + Web Admin
+**Platform**: Mobile App (React Native - iOS, with Android ready for Phase 2) + Web Admin (React)
 
 ---
 
@@ -30,11 +30,11 @@ This document outlines the Minimum Viable Product (MVP) features, development ti
 
 #### Development Estimate
 - Backend API: 40 hours
-- iOS App: 35 hours
+- Mobile App (React Native): 30 hours
 - Web Admin: 25 hours
 - Testing: 15 hours
-- **Total**: 115 hours
-- **Cost**: $3,450
+- **Total**: 110 hours
+- **Cost**: $3,300
 
 ---
 
@@ -63,10 +63,10 @@ This document outlines the Minimum Viable Product (MVP) features, development ti
 - Backend API: 80 hours
 - Event import parsers: 60 hours
 - Web Admin UI: 70 hours
-- iOS display logic: 40 hours
+- Mobile App display logic: 35 hours
 - Testing: 25 hours
-- **Total**: 275 hours
-- **Cost**: $8,250
+- **Total**: 270 hours
+- **Cost**: $8,100
 
 ---
 
@@ -82,20 +82,20 @@ This document outlines the Minimum Viable Product (MVP) features, development ti
 - Pull to refresh event listings
 
 #### Technical Requirements
-- Google Maps SDK for iOS
-- Geolocation services
+- react-native-maps (Google Maps integration)
+- Geolocation services (React Native Geolocation API)
 - Spatial database queries (PostGIS)
 - Map clustering algorithm
 - Real-time location permissions
 
 #### Development Estimate
 - Backend geospatial queries: 30 hours
-- iOS map implementation: 55 hours
+- Mobile App map implementation: 50 hours
 - Search and filter logic: 35 hours
 - UI/UX design: 25 hours
 - Testing: 20 hours
-- **Total**: 165 hours
-- **Cost**: $4,950
+- **Total**: 160 hours
+- **Cost**: $4,800
 
 ---
 
@@ -118,12 +118,12 @@ This document outlines the Minimum Viable Product (MVP) features, development ti
 
 #### Development Estimate
 - Backend API: 35 hours
-- iOS QR scanner: 30 hours
+- Mobile App QR scanner: 28 hours
 - Location verification: 25 hours
 - Web Admin check-in management: 30 hours
 - Testing: 15 hours
-- **Total**: 135 hours
-- **Cost**: $4,050
+- **Total**: 133 hours
+- **Cost**: $3,990
 
 ---
 
@@ -157,13 +157,13 @@ This document outlines the Minimum Viable Product (MVP) features, development ti
 #### Development Estimate
 - Backend API (posts, media, filtering): 70 hours
 - Real-time infrastructure (WebSocket): 35 hours
-- iOS timeline UI: 60 hours
-- Post creation UI (iOS): 45 hours
+- Mobile App timeline UI: 55 hours
+- Post creation UI (Mobile): 40 hours
 - Location detection logic: 20 hours
 - Image handling: 25 hours
 - Testing: 25 hours
-- **Total**: 280 hours
-- **Cost**: $8,400
+- **Total**: 270 hours
+- **Cost**: $8,100
 
 ---
 
@@ -185,12 +185,12 @@ This document outlines the Minimum Viable Product (MVP) features, development ti
 
 #### Development Estimate
 - Backend API: 40 hours
-- iOS registration flow: 35 hours
+- Mobile App registration flow: 32 hours
 - Web Admin attendee management: 30 hours
 - Notifications: 20 hours
 - Testing: 15 hours
-- **Total**: 140 hours
-- **Cost**: $4,200
+- **Total**: 137 hours
+- **Cost**: $4,110
 
 ---
 
@@ -227,7 +227,7 @@ This document outlines the Minimum Viable Product (MVP) features, development ti
 
 ---
 
-### 8. iOS Mobile App Core
+### 8. Mobile App Core (React Native)
 
 #### Features
 - Onboarding flow
@@ -238,26 +238,29 @@ This document outlines the Minimum Viable Product (MVP) features, development ti
 - App permissions (location, camera, photos)
 - Offline mode (basic caching)
 - Error handling and loading states
+- Android foundation for Phase 2
 
 #### Technical Requirements
-- Swift/SwiftUI
-- iOS 15+ support
-- APNS (Apple Push Notification Service)
-- CoreLocation framework
-- URLSession for API calls
-- Local data persistence (CoreData/UserDefaults)
+- React Native 0.74+ with TypeScript
+- iOS 15+ support (Android 8.0+ ready for Phase 2)
+- React Navigation for routing
+- React Query for data fetching
+- Push notifications (APNS for iOS, FCM ready for Android)
+- Geolocation API
+- AsyncStorage for local persistence
+- Axios for API calls
 
 #### Development Estimate
-- App architecture setup: 40 hours
-- Navigation and routing: 25 hours
-- State management: 30 hours
-- Network layer: 30 hours
-- Local storage: 20 hours
-- Push notifications: 25 hours
-- UI polish: 40 hours
+- App architecture setup (React Native): 35 hours
+- Navigation and routing: 20 hours
+- State management (Context/Redux): 25 hours
+- Network layer (Axios + React Query): 25 hours
+- Local storage: 18 hours
+- Push notifications: 22 hours
+- UI components and styling: 45 hours
 - Testing: 30 hours
-- **Total**: 240 hours
-- **Cost**: $7,200
+- **Total**: 220 hours
+- **Cost**: $6,600
 
 ---
 
@@ -275,10 +278,10 @@ This document outlines the Minimum Viable Product (MVP) features, development ti
 - API documentation
 
 #### Technical Requirements
-- Node.js (Express) or Python (Django/FastAPI) or Ruby (Rails)
-- PostgreSQL with PostGIS extension
-- Redis for caching and sessions
-- AWS S3 or Cloudinary for media storage
+- Node.js 20 LTS with Express.js and TypeScript
+- PostgreSQL 15+ with PostGIS extension
+- Redis 7+ for caching and sessions
+- AWS S3 + CloudFront for media storage and CDN
 - Swagger/OpenAPI documentation
 
 #### Development Estimate
@@ -305,12 +308,13 @@ This document outlines the Minimum Viable Product (MVP) features, development ti
 
 #### Development Estimate
 - Backend tests: 60 hours
-- iOS tests: 50 hours
+- Mobile App tests (Jest + Detox): 45 hours
+- Web Admin tests: 25 hours
 - Manual testing: 40 hours
 - Bug fixing buffer: 80 hours
 - Security review: 20 hours
-- **Total**: 250 hours
-- **Cost**: $7,500
+- **Total**: 270 hours
+- **Cost**: $8,100
 
 ---
 
@@ -341,24 +345,24 @@ This document outlines the Minimum Viable Product (MVP) features, development ti
 
 | Category | Hours | Cost |
 |----------|-------|------|
-| Authentication & User Management | 115 | $3,450 |
-| Event Management System | 275 | $8,250 |
-| Event Discovery & Map View | 165 | $4,950 |
-| Check-In System | 135 | $4,050 |
-| Real-Time Insights & Timeline | 280 | $8,400 |
-| Event Registration | 140 | $4,200 |
+| Authentication & User Management | 110 | $3,300 |
+| Event Management System | 270 | $8,100 |
+| Event Discovery & Map View | 160 | $4,800 |
+| Check-In System | 133 | $3,990 |
+| Real-Time Insights & Timeline | 270 | $8,100 |
+| Event Registration | 137 | $4,110 |
 | Admin Dashboard (Web) | 195 | $5,850 |
-| iOS App Core | 240 | $7,200 |
+| Mobile App Core (React Native) | 220 | $6,600 |
 | Backend Infrastructure | 210 | $6,300 |
-| Quality Assurance & Testing | 250 | $7,500 |
+| Quality Assurance & Testing | 270 | $8,100 |
 | DevOps & Deployment | 85 | $2,550 |
-| **TOTAL DEVELOPMENT** | **2,090** | **$62,700** |
+| **TOTAL DEVELOPMENT** | **2,060** | **$61,800** |
 
 ### Contingency Buffer (15%)
-- Hours: 315
-- Cost: $9,405
+- Hours: 309
+- Cost: $9,270
 
-### **TOTAL WITH CONTINGENCY**: **$72,105**
+### **TOTAL WITH CONTINGENCY**: **$71,070**
 
 ---
 
@@ -504,13 +508,15 @@ This document outlines the Minimum Viable Product (MVP) features, development ti
 
 | Item | Cost |
 |------|------|
-| **Development (20 weeks)** | $62,700 |
-| **Contingency Buffer (15%)** | $9,405 |
+| **Development (20 weeks)** | $61,800 |
+| **Contingency Buffer (15%)** | $9,270 |
 | **First 6 Months Infrastructure** | $3,822 |
 | **App Store Developer Account** | $99 |
 | **Legal (Terms, Privacy Policy)** | $1,000 |
 | **Design Assets (if needed)** | $2,000 |
-| **TOTAL MVP INVESTMENT** | **$79,026** |
+| **TOTAL MVP INVESTMENT** | **$77,991** |
+
+**Note**: Using React Native reduces development time by ~30 hours (~$900) compared to native iOS, while also providing a foundation for Android deployment in Phase 2 with minimal additional development effort (95%+ code reuse).
 
 ---
 

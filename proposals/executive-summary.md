@@ -25,18 +25,20 @@
 ## Product Scope
 
 ### MVP (Minimum Viable Product)
-- iOS mobile app for attendees
-- Web-based admin panel for event management
+- **Mobile app** (React Native) for iOS (Android-ready for Phase 2)
+- **Web-based admin panel** (React) for event management
 - Event import from public URLs (Facebook, Meetup, etc.)
 - Check-in and authentication system
 - Real-time attendee insights and timeline
 - Map-based event discovery
 - Location-aware posting
 
+**Technology Benefits**: React Native enables 95%+ code reuse, faster development, and seamless Android expansion in Phase 2.
+
 ### Post-MVP Enhancements
 - Ticket sales and payment processing
 - Analytics dashboard for event organizers
-- Android app
+- **Android app** (minimal effort due to React Native)
 - Advanced recommendation engine
 - Sponsor/vendor management
 - Multi-city expansion
