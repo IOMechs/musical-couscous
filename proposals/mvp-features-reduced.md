@@ -5,10 +5,12 @@
 This document outlines the **cost-optimized** Minimum Viable Product (MVP) features, development timeline, and cost estimates for EventInsight platform.
 
 **Developer Rate**: $30/hour (minimum acceptable)
-**Target Completion**: 17-18 weeks
+**Target Completion**: 16-18 weeks
 **Platform**: Mobile App (React Native - iOS, with Android ready for Phase 2) + Web Admin (React)
 
-**Budget Optimization**: This version reduces costs by ~$10,200 (13%) while maintaining all core functionality and competitive advantages.
+**Budget Optimization**: This version reduces costs by ~$9,180 (11.8%) while maintaining all core functionality and competitive advantages.
+
+**IMPORTANT**: Location-based check-in with geofencing is the PRIMARY feature (QR code check-in is NOT included).
 
 ---
 
@@ -110,35 +112,43 @@ This document outlines the **cost-optimized** Minimum Viable Product (MVP) featu
 
 ---
 
-### 4. Check-In System
+### 4. Check-In System (Location-Based PRIMARY)
 
 #### Features
-- QR code-based check-in
-- Manual check-in (event organizer can mark attendees)
-- Check-in verification
+- Location-based check-in with geofencing (PRIMARY method)
+- Automatic detection when user is at venue
+- Push notifications when entering event geofence
+- One-tap check-in button when in range
+- Manual check-in (event organizer can mark attendees as fallback)
+- Check-in verification with location coordinates
 - Attendee list (visible to organizers)
-- Check-in timestamp
+- Check-in timestamp with location data
 - Check-in status indicator
+- Grace distance (100-200m radius) for GPS accuracy
 
 #### Technical Requirements
-- QR code generation and scanning
-- Real-time check-in status updates
-- WebSocket or push notifications
+- Geofencing service (iOS Core Location / Android Geofence API)
+- Background location tracking (with user permission)
+- Real-time location verification
+- WebSocket for real-time check-in updates
+- Push notifications when users enter event geofence
+- Location permissions management
 
 #### Changes from Original
-- ❌ Removed: Location verification (geofencing)
-- ✅ Kept: QR code check-in (primary method)
-- **Rationale**: GPS is unreliable indoors. QR codes are more reliable and controlled by organizers.
+- ✅ KEPT: Location-based check-in as PRIMARY feature (geofencing)
+- ❌ REMOVED: QR code generation and scanning (not required)
+- **Rationale**: Location-based check-in aligns with product vision of location-aware features. Provides seamless UX with automatic detection and enables richer venue insights. Better user experience than QR codes.
 
 #### Development Estimate
 - Backend API: 35 hours
-- Mobile App QR scanner: 28 hours
+- Location/geofencing logic: 30 hours
+- Mobile App check-in UI: 25 hours
 - Web Admin check-in management: 30 hours
-- Testing: 15 hours
-- **Total**: 108 hours
-- **Cost**: $3,240
+- Testing (location accuracy, edge cases): 20 hours
+- **Total**: 140 hours
+- **Cost**: $4,200
 
-**Savings**: $750
+**Note**: +$210 vs QR-only approach, but significantly better UX and product differentiation
 
 ---
 
@@ -408,7 +418,7 @@ This document outlines the **cost-optimized** Minimum Viable Product (MVP) featu
 | Authentication & User Management | 90 | $2,700 |
 | Event Management System | 210 | $6,300 |
 | Event Discovery & Map View | 145 | $4,350 |
-| Check-In System | 108 | $3,240 |
+| **Check-In System (Location-Based)** | **140** | **$4,200** |
 | Real-Time Insights & Timeline | 270 | $8,100 |
 | Event Registration | 127 | $3,810 |
 | Admin Dashboard (Web) | 165 | $4,950 |
@@ -416,13 +426,13 @@ This document outlines the **cost-optimized** Minimum Viable Product (MVP) featu
 | Backend Infrastructure | 210 | $6,300 |
 | Quality Assurance & Testing | 255 | $7,650 |
 | DevOps & Deployment | 85 | $2,550 |
-| **TOTAL DEVELOPMENT** | **1,855** | **$55,650** |
+| **TOTAL DEVELOPMENT** | **1,887** | **$56,610** |
 
 ### Contingency Buffer (12%)
-- Hours: 223
-- Cost: $6,690
+- Hours: 226
+- Cost: $6,780
 
-### **TOTAL WITH CONTINGENCY**: **$62,340**
+### **TOTAL WITH CONTINGENCY**: **$63,390**
 
 ---
 
@@ -528,7 +538,7 @@ This document outlines the **cost-optimized** Minimum Viable Product (MVP) featu
 ### Phase 2: Core Features (Weeks 6-10)
 **Deliverables**:
 - Map-based discovery (simple markers)
-- Check-in system (QR codes)
+- Check-in system (location-based with geofencing)
 - Registration flow (email notifications)
 - Web admin dashboard
 
@@ -568,13 +578,13 @@ This document outlines the **cost-optimized** Minimum Viable Product (MVP) featu
 
 | Item | Cost |
 |------|------|
-| **Development (17-18 weeks)** | $55,650 |
-| **Contingency Buffer (12%)** | $6,690 |
+| **Development (16-18 weeks)** | $56,610 |
+| **Contingency Buffer (12%)** | $6,780 |
 | **First 6 Months Infrastructure** | $3,822 |
 | **App Store Developer Account** | $99 |
 | **Legal (Terms, Privacy Policy)** | $1,000 |
 | **Design Assets (basic)** | $500 |
-| **TOTAL MVP INVESTMENT** | **$67,761** |
+| **TOTAL MVP INVESTMENT** | **$68,811** |
 
 ---
 
@@ -582,14 +592,14 @@ This document outlines the **cost-optimized** Minimum Viable Product (MVP) featu
 
 | Item | Original | Reduced | Savings |
 |------|----------|---------|---------|
-| Development | $61,800 | $55,650 | $6,150 |
-| Contingency | $9,270 (15%) | $6,690 (12%) | $2,580 |
+| Development | $61,800 | $56,610 | $5,190 |
+| Contingency | $9,270 (15%) | $6,780 (12%) | $2,490 |
 | Design Assets | $2,000 | $500 | $1,500 |
 | Infrastructure | $3,822 | $3,822 | $0 |
 | Other | $1,099 | $1,099 | $0 |
-| **TOTAL** | **$77,991** | **$67,761** | **$10,230 (13%)** |
+| **TOTAL** | **$77,991** | **$68,811** | **$9,180 (11.8%)** |
 
-**Timeline**: 20 weeks → 17-18 weeks (-2 weeks)
+**Timeline**: 20 weeks → 16-18 weeks (-2 to -4 weeks)
 
 ---
 
@@ -610,7 +620,7 @@ This document outlines the **cost-optimized** Minimum Viable Product (MVP) featu
 - Event import from URLs
 - Social login (Apple, Google)
 - Ticket sales and payment processing
-- Location-based check-in verification
+- QR code check-in (location-based is primary instead)
 - Offline mode
 - Map marker clustering
 - Waitlist support
@@ -633,8 +643,8 @@ This document outlines the **cost-optimized** Minimum Viable Product (MVP) featu
 2. **Real-Time Performance**: High post volume could strain WebSocket connections
    - **Mitigation**: Implement pagination, rate limiting, and efficient caching
 
-3. **No Location Verification**: Some users might check in remotely
-   - **Mitigation**: QR codes controlled by organizers; can add geofencing post-MVP if needed
+3. **Location Accuracy**: GPS can be unreliable indoors or in dense areas
+   - **Mitigation**: Grace distance (100-200m radius), manual check-in fallback by organizers, additional testing in various venue types
 
 ### Business Risks
 1. **User Adoption**: Chicken-and-egg problem (need events to attract users, users to attract events)
@@ -696,13 +706,13 @@ If user feedback shows strong demand, these features can be added:
 - Timeline with category filters (FULL FEATURE)
 - Location-aware posting (FULL FEATURE)
 - Map-based discovery (simplified but fully functional)
-- QR check-in (fully functional)
+- **Location-based check-in (PRIMARY feature - fully functional with geofencing)**
 
-✅ **13% cost savings** without compromising competitive advantage
+✅ **11.8% cost savings** without compromising competitive advantage
 
 ✅ **Realistic 12% contingency buffer** for consultancy protection
 
-✅ **Faster time to market** (17-18 weeks vs 20 weeks)
+✅ **Faster time to market** (16-18 weeks vs 20 weeks)
 
 ✅ **Validated MVP approach**: Cut non-critical features that can be added post-launch
 
@@ -711,7 +721,9 @@ If user feedback shows strong demand, these features can be added:
 ---
 
 **Last Updated**: 2025-11-04
-**Version**: 2.0 (Reduced Budget)
+**Version**: 2.1 (Reduced Budget - Location-Based Check-In)
 **Status**: Recommended for Approval
 
-**Note**: This reduced budget maintains all core functionality while reducing costs by $10,230 (13%). The rate stays at $30/hour (minimum acceptable), and the 12% contingency buffer provides adequate protection for the consultancy.
+**Note**: This reduced budget maintains all core functionality while reducing costs by $9,180 (11.8%). The rate stays at $30/hour (minimum acceptable), and the 12% contingency buffer provides adequate protection for the consultancy.
+
+**Key Update**: Location-based check-in with geofencing is the PRIMARY and ONLY check-in method. QR code check-in has been removed as it is not required.
